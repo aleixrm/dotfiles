@@ -57,9 +57,6 @@
     keychain
     kubectx
     pwgen
-    protonvpn-gui
-    protonmail-bridge-gui
-    proton-authenticator
   ];
 
   # Home Manager is pretty good at managing dotfiles. The primary way to manage
