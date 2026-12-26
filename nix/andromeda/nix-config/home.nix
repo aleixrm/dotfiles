@@ -41,9 +41,9 @@
     btop
     spotify
     nerd-fonts.meslo-lg
-    podman # requires install system-wide "uidmap" package
-    podman-compose
-    podman-tui
+    #podman # requires install system-wide "uidmap" package
+    #podman-compose
+    #podman-tui
     passt # required for rootless podman 
     xclip
     nmap
@@ -55,6 +55,8 @@
     dbeaver-bin
     kubernetes-helm
     keychain
+    kubectx
+    pwgen
   ];
 
   # Home Manager is pretty good at managing dotfiles. The primary way to manage
@@ -205,6 +207,7 @@
         "redhat.telemetry.enabled" = "false";
         "terminal.integrated.fontFamily" = "'MesloLGS Nerd Font Mono'";
         "dev.containers.dockerComposePath" = "/home/zahori/.nix-profile/bin/podman-compose";
+        "python.useEnvironmentsExtension" = false;
       };
     };
   };
