@@ -181,6 +181,13 @@
 
   programs.vscode = {
     enable = true;
+    package = pkgs.vscode.overrideAttrs (old: {
+      nativeBuildInputs = (old.nativeBuildInputs or []) ++ [ pkgs.makeWrapper ];
+      postFixup = (old.postFixup or "") + ''
+        wrapProgram $out/bin/code \
+          --prefix LD_LIBRARY_PATH : "${pkgs.lib.makeLibraryPath [ pkgs.openssl ]}"
+      '';
+    });
     profiles.default = {
       extensions = with pkgs.vscode-extensions; [
         github.copilot-chat
